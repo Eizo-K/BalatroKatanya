@@ -27,7 +27,7 @@ var all_operators: Array[String] = ["+", "×"]
 var base_operators: Array[String] = ["+", "+"]
 
 # ---------- STATUS RUN ----------
-var coins := 0
+var coins := 10000
 var deck: Array[int] = []         # SEMUA kartu milik pemain (bertambah lewat shop)
 var extra_ops := {}               # operator dari shop, SEKALI PAKAI. contoh {"×": 1, "%": 2}
 var items: Array[String] = []     # item consumable yang dimiliki (bisa menumpuk)
@@ -61,7 +61,7 @@ var debuff_item_id := ""          # item yang HABIS kalau debuff-nya jadi dipaka
 # =====================================================
 ## Dipanggil saat pemain menekan MULAI. Deck default: angka 0-9 masing-masing 1 kartu.
 func new_run() -> void:
-	coins = 0
+	coins = 10000
 	extra_ops = {}
 	items.clear()
 	permanent_items.clear()
@@ -174,6 +174,15 @@ func add_permanent_item(id: String) -> bool:
 
 func has_permanent_item(id: String) -> bool:
 	return permanent_items.has(id)
+
+
+func remove_permanent_item(id: String) -> bool:
+	var i := permanent_items.find(id)
+	if i < 0:
+		return false
+	permanent_items.remove_at(i)
+	state_changed.emit()
+	return true
 
 
 ## Catat berapa kali sebuah item sudah dipakai (dipakai untuk harga yang naik,
